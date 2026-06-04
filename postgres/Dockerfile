@@ -5,6 +5,6 @@
 # GitHub for Docker images), and runs the create.sql file.
 # -----------------------------------------------------------------------
 
-FROM postgres
+FROM postgres:13
 
 ADD create.sql /docker-entrypoint-initdb.d
