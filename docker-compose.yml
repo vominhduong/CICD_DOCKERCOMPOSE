@@ -18,12 +18,14 @@ services:
       environment:
         - POSTGRES_USER=postgres
         - POSTGRES_PASSWORD=postgres
+        - POSTGRES_DB=db_dev
       volumes:
         - postgres:/var/lib/postgresql/data
 
     flask:
       build: ./flask
       container_name: flask
+      restart: always
       volumes:
         - ./flask:/usr/src/app
       networks:
@@ -37,7 +39,7 @@ services:
         - postgres
       links:
         - postgres
-      command: gunicorn --worker-class eventlet -w 4 -b 0.0.0.0:80 manage:app
+      command: gunicorn --worker-class eventlet -w 4 -b 0.0.0.0:8000 manage:app
 
     nginx:
       build: ./nginx
