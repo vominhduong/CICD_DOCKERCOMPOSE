@@ -23,7 +23,7 @@ pipeline{
             steps{
                 echo 'Testing the application...'
                 sh 'docker compose  ps'
-                sh 'curl http://localhost:9090'
+                sh 'curl http://localhost:80'
             }
         }
         
